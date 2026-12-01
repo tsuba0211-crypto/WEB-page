@@ -1,40 +1,6 @@
-<!-- 
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Gallery</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-  <h1>My Gallery</h1>
-  <p>写真とリンクをまとめたページです。</p>
-  <div class="gallery">
-    <img src="images/photo1.jpg" alt="写真1">
-    <img src="images/photo2.jpg" alt="写真2">
-    <img src="images/photo3.jpg" alt="写真3">
-    <img src="images/photo4.jpg" alt="写真4">
-    <img src="images/photo5.jpg" alt="写真5">
-    <img src="images/photo6.jpg" alt="写真6">
-    <img src="images/photo7.jpg" alt="写真7">
-  </div>
-  <script>
-  const photos = document.querySelectorAll(".gallery img");
-
-  photos.forEach(photo => {
-    photo.addEventListener("click", () => {
-      window.open(photo.src, "_blank");
-    });
-  });
-</script>
-</body>
-</html> -->
-
-
-<!DOCTYPE html>
-<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -72,8 +38,8 @@
 
 
       <div class="gallery-counter">
-       <span>PHOTO COLLECTION</span>
-       <span class="counter-number">01 <small>/ 07</small></span>
+        <span>PHOTO COLLECTION</span>
+        <span class="counter-number">01 <small>/ 07</small></span>
       </div>
 
 
@@ -85,6 +51,23 @@
         <img src="images/photo5.jpg" alt="写真5">
         <img src="images/photo6.jpg" alt="写真6">
         <img src="images/photo7.jpg" alt="写真7">
+      </div>
+    </section>
+
+    <!-- DAILY MUSIC -->
+    <section id="daily-music">
+      <div class="section-heading">
+        <h2>Today's Music</h2>
+        <span>DAILY SELECTION</span>
+      </div>
+      <div class="daily-music-card">
+        <p class="music-label">TODAY'S PICK</p>
+        <h3 id="music-title">Today's Selection</h3>
+        <p id="music-number">01 / 04</p>
+        <div class="music-services">
+          <a id="music-link" href="#" target="_blank" rel="noopener noreferrer">LISTEN ON YOUTUBE ↗</a>
+          <a id="spotify-link" href="#" target="_blank" rel="noopener noreferrer">LISTEN ON SPOTIFY ↗</a>
+        </div>
       </div>
     </section>
 
@@ -113,168 +96,207 @@
   </footer>
 
 
-<!-- 写真拡大用の画面 -->
-<div id="lightbox" class="lightbox">
-  <span class="close">&times;</span>
-  <img id="lightbox-image" src="" alt="拡大写真">
-</div>
+  <!-- 写真拡大用の画面 -->
+  <div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <img id="lightbox-image" src="" alt="拡大写真">
+  </div>
 
-<script>
-  const photos = document.querySelectorAll(".gallery img");
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImage = document.getElementById("lightbox-image");
-  const closeButton = document.querySelector(".close");
+  <script>
+    const photos = document.querySelectorAll(".gallery img");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const closeButton = document.querySelector(".close");
 
-  // 写真をクリックしたとき
-  photos.forEach(photo => {
-    photo.addEventListener("click", () => {
-      lightboxImage.src = photo.src;
-      lightbox.classList.add("active");
+    // 写真をクリックしたとき
+    photos.forEach(photo => {
+      photo.addEventListener("click", () => {
+        lightboxImage.src = photo.src;
+        lightbox.classList.add("active");
+      });
     });
-  });
 
-  // 閉じるボタン
-  closeButton.addEventListener("click", () => {
-    lightbox.classList.remove("active");
-  });
-
-  // 写真の外側をクリックしても閉じる
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) {
+    // 閉じるボタン
+    closeButton.addEventListener("click", () => {
       lightbox.classList.remove("active");
-    }
-  });
+    });
 
-  // Escキーでも閉じる
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      lightbox.classList.remove("active");
-    }
-  });
-</script>
+    // 写真の外側をクリックしても閉じる
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        lightbox.classList.remove("active");
+      }
+    });
 
-
-<div class="mouse-glow"></div>
-
-<script>
-  const glow = document.querySelector(".mouse-glow");
-
-  document.addEventListener("mousemove", (event) => {
-    glow.style.left = event.clientX + "px";
-    glow.style.top = event.clientY + "px";
-  });
+    // Escキーでも閉じる
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        lightbox.classList.remove("active");
+      }
+    });
+  </script>
 
 
-/* ===== VISIT COUNTER ===== */
+  <div class="mouse-glow"></div>
 
-let visitCount = Number(localStorage.getItem("galleryVisits") || 0);
+  <script>
+    const glow = document.querySelector(".mouse-glow");
 
-visitCount++;
-
-localStorage.setItem("galleryVisits", visitCount);
-
-console.log("VISIT COUNT:", visitCount);
-
-
+    document.addEventListener("mousemove", (event) => {
+      glow.style.left = event.clientX + "px";
+      glow.style.top = event.clientY + "px";
+    });
 
 
+    /* ===== VISIT COUNTER ===== */
 
-document.addEventListener("DOMContentLoaded", () => {
-  if (visitCount >= 5) {
+    let visitCount = Number(localStorage.getItem("galleryVisits") || 0);
+
+    visitCount++;
+
+    localStorage.setItem("galleryVisits", visitCount);
+
+    console.log("VISIT COUNT:", visitCount);
+
+
+
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (visitCount >= 5) {
+        const secretButton = document.querySelector(".secret-button");
+
+        if (secretButton) {
+          secretButton.classList.add("secret-unlocked");
+        }
+      }
+    });
+
+
+  </script>
+
+
+
+  <div class="intro-screen">
+    <div class="intro-content">
+      <p>WELCOME TO</p>
+      <h1>THE COLLECTION</h1>
+      <span>EST. 2026</span>
+    </div>
+  </div>
+
+
+  <a href="https://www.nakajimakento.com/" class="secret-button" target="_blank" rel="noopener noreferrer"
+    title="SECRET ACCESS" aria-label="中島健人公式サイト">
+    ✦
+  </a>
+
+
+  <!-- SECRET MESSAGE -->
+  <div class="secret-message" id="secretMessage">
+    <div class="secret-message-content">
+      <span>CONGRATULATIONS</span>
+      <h2>YOU FOUND IT.</h2>
+      <p>
+        ここまで見つけてくれてありがとう。<br>
+        あなたに特別な瞬間を。
+      </p>
+      <button id="closeSecret">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- ===== 30 VISIT SPECIAL OPENING ===== -->
+  <div class="special-opening" id="specialOpening">
+    <div class="special-opening-content">
+      <span>AN UNFORGETTABLE MOMENT</span>
+      <h2>30 TIMES.</h2>
+      <p>Thank you for coming back.</p>
+      <div class="special-line"></div>
+      <p class="special-japanese">30回目の訪問、ありがとう。</p>
+    </div>
+  </div>
+
+  <script>
+    /* ===== SECRET MESSAGE CONTROL ===== */
+
     const secretButton = document.querySelector(".secret-button");
+    const secretMessage = document.getElementById("secretMessage");
+    const closeSecret = document.getElementById("closeSecret");
 
-    if (secretButton) {
-      secretButton.classList.add("secret-unlocked");
+    // 初回クリックかどうかを確認
+    secretButton.addEventListener("click", (event) => {
+      const alreadySeen = localStorage.getItem("secretMessageSeen");
+
+      if (!alreadySeen) {
+        event.preventDefault();
+
+        secretMessage.classList.add("active");
+
+        // 初回表示済みとして保存
+        localStorage.setItem("secretMessageSeen", "true");
+      }
+    });
+
+    closeSecret.addEventListener("click", () => {
+      secretMessage.classList.remove("active");
+    });
+
+    /* ===== 30 VISIT SPECIAL CONTROL ===== */
+
+    const specialOpening = document.getElementById("specialOpening");
+
+    if (visitCount === 30) {
+      specialOpening.style.display = "flex";
     }
-  }
-});
-
-
-</script>
 
 
 
-<div class="intro-screen">
-  <div class="intro-content">
-    <p>WELCOME TO</p>
-    <h1>THE COLLECTION</h1>
-    <span>EST. 2026</span>
-  </div>
-</div>
+    /* ===== DAILY MUSIC SYSTEM ===== */
+    const dailySongs = [
+      {
+        title: "DAILY SELECTION 01",
+        url: "https://youtu.be/XGk3vtpKz4E",
+        spotify: "https://open.spotify.com/track/4ko0h3V5HpSI2LqzFeBXUN"
+      },
+      {
+        title: "DAILY SELECTION 02",
+        url: "https://youtu.be/fLIQHXvTBdU",
+        spotify: "https://open.spotify.com/track/3Tez2fjO4jnPpsLqrl1Zj6"
+      },
+      {
+        title: "DAILY SELECTION 03",
+        url: "https://youtu.be/vXT0oRt5dPE",
+        spotify: "https://open.spotify.com/track/5lRQAyqS1yPSM2ssJ4Pw5b"
+      },
+      {
+        title: "DAILY SELECTION 04",
+        url: "https://youtu.be/cLGA1tf7xLc",
+        spotify: "https://open.spotify.com/track/6YPVsaH3D1jTMO6opoIjsw"
+      }
+    ];
 
+    const today = new Date();
 
-<a
-  href="https://www.nakajimakento.com/"
-  class="secret-button"
-  target="_blank"
-  rel="noopener noreferrer"
-  title="SECRET ACCESS"
-  aria-label="中島健人公式サイト"
->
-  ✦
-</a>
+    const dayNumber = Math.floor(
+      Date.UTC(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+      ) / 86400000
+    );
 
+    const musicIndex = dayNumber % dailySongs.length;
+    const todaySong = dailySongs[musicIndex];
 
-<!-- SECRET MESSAGE -->
-<div class="secret-message" id="secretMessage">
-  <div class="secret-message-content">
-    <span>CONGRATULATIONS</span>
-    <h2>YOU FOUND IT.</h2>
-    <p>
-      ここまで見つけてくれてありがとう。<br>
-      あなたに特別な瞬間を。
-    </p>
-    <button id="closeSecret">CLOSE</button>
-  </div>
-</div>
+    document.getElementById("music-title").textContent = todaySong.title;
+    document.getElementById("music-number").textContent =
+      String(musicIndex + 1).padStart(2, "0") + " / 04";
 
-<!-- ===== 30 VISIT SPECIAL OPENING ===== -->
-<div class="special-opening" id="specialOpening">
-  <div class="special-opening-content">
-    <span>AN UNFORGETTABLE MOMENT</span>
-    <h2>30 TIMES.</h2>
-    <p>Thank you for coming back.</p>
-    <div class="special-line"></div>
-    <p class="special-japanese">30回目の訪問、ありがとう。</p>
-  </div>
-</div>
-
-<script>
- /* ===== SECRET MESSAGE CONTROL ===== */
-
- const secretButton = document.querySelector(".secret-button");
- const secretMessage = document.getElementById("secretMessage");
- const closeSecret = document.getElementById("closeSecret");
-
- // 初回クリックかどうかを確認
- secretButton.addEventListener("click", (event) => {
-   const alreadySeen = localStorage.getItem("secretMessageSeen");
-
-   if (!alreadySeen) {
-     event.preventDefault();
-
-     secretMessage.classList.add("active");
-
-     // 初回表示済みとして保存
-     localStorage.setItem("secretMessageSeen", "true");
-   }
-  });
-
-  closeSecret.addEventListener("click", () => {
-   secretMessage.classList.remove("active");
-  });
-
-  /* ===== 30 VISIT SPECIAL CONTROL ===== */
-
-  const specialOpening = document.getElementById("specialOpening");
-
-  if (visitCount === 30) {
-    specialOpening.style.display = "flex";
-  }
-</script>
+    document.getElementById("music-link").href = todaySong.url;
+    document.getElementById("spotify-link").href = todaySong.spotify;
+  </script>
 
 </body>
 
 
 </html>
-
